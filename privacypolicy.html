@@ -124,17 +124,263 @@
   </div>
 
   <!-- Footer -->
-  <footer class="footer">
-       <p>&copy; <span class="FooterYear"></span> <a href="https://www.jsonexcel.online">JSON Viewer</a> | Designed by Ancient Boy | All rights reserved.</p>
-    <p>
-      <a href="privacypolicy.html">Privacy Policy</a> | 
-      <a href="termsandconditions.html">Terms of Service</a> | 
-      <a href="aboutandcontact.html">About / Contact</a>    |
-      <a href="cookiepolicy.html">Cookie Policy</a>
-    </p>
-  </footer>
 
-   <script src="content/common.js" type="text/javascript"></script>
+<style>
+  footer {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  border-top: 1px solid #e2e8f0;
+  padding: 3.5rem 1.25rem 1.75rem;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 680px;
+  max-width: 95%;
+  height: 180px;
+  pointer-events: none;
+}
+
+footer > div:first-of-type {
+  position: relative;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(250px, 1.45fr) minmax(240px, 1.8fr) minmax(180px, 1fr);
+  gap: 1.25rem;
+}
+
+footer > div:first-of-type > div {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 1.4rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+footer > div:first-of-type > div:hover {
+  border-color: #d4a017;
+  box-shadow: 0 10px 25px -15px rgba(15, 23, 42, 0.18);
+  transform: translateY(-2px);
+}
+
+footer > div:first-of-type > div:first-child > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #0f172a;
+  text-decoration: none;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+footer > div:first-of-type > div:first-child > a > span:first-child {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9px;
+  background: #e0f2fe;
+  color: #0284c7;
+  border: 1px solid #bae6fd;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+}
+
+footer > div:first-of-type > div:first-child > p {
+  margin: 0.85rem 0 1.1rem;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  max-width: 36ch;
+}
+
+footer > div:first-of-type > div:first-child > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+footer > div:first-of-type > div:first-child > span:last-child::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+footer h3 {
+  margin: 0 0 0.95rem;
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Two-column auto grid for Quick Links so extra items stay compact */
+footer > div:first-of-type > div:nth-child(2) ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 0.65rem 1rem;
+}
+
+/* Single-column list for Legal */
+footer > div:first-of-type > div:nth-child(3) ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+footer ul a {
+  display: inline-block;
+  color: #1e293b;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+footer ul a:hover,
+footer ul a[aria-current="page"] {
+  color: #d4a017;
+  font-weight: 500;
+  transform: translateX(3px);
+}
+
+footer > div:last-of-type {
+  position: relative;
+  max-width: 1140px;
+  margin: 1.25rem auto 0;
+  padding: 0.95rem 1.25rem;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: #64748b;
+}
+
+footer > div:last-of-type p {
+  margin: 0;
+}
+
+footer > div:last-of-type a {
+  color: #0f172a;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+footer > div:last-of-type a:hover {
+  color: #d4a017;
+}
+
+@media (max-width: 900px) {
+  footer > div:first-of-type {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  footer > div:first-of-type > div:nth-child(2) ul {
+    grid-template-columns: 1fr;
+  }
+
+  footer > div:last-of-type {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+</style>
+
+
+  <footer>
+  <div>
+    <div>
+      <a href="https://www.jsonexcel.online">
+        <span>{ }</span>
+        <span>JSON Viewer</span>
+      </a>
+      <p>Fast browser tools to format, validate, and convert JSON &amp; Excel files.</p>
+      <!-- <span>Active</span> -->
+    </div>
+
+    <div>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="json-formatter.html">JSON Formatter</a></li>
+        <li><a href="json-to-excel.html">JSON to Excel</a></li>
+        <li><a href="excel-to-json.html">Excel to JSON</a></li>
+        <li><a href="json-validator.html">JSON Validator</a></li>
+        <li><a href="csv-to-json.html">CSV to JSON</a></li>
+        <li><a href="aboutandcontact.html">About &amp; Contact</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="privacypolicy.html">Privacy Policy</a></li>
+        <li><a href="termsandconditions.html">Terms of Service</a></li>
+        <li><a href="cookiepolicy.html">Cookie Policy</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div>
+    <p>
+      &copy; <span class="FooterYear">2026</span>
+      <a href="https://www.jsonexcel.online">JSON Viewer</a>. All rights reserved.
+    </p>
+    <p>Designed by Ancient Boy</p>
+  </div>
+</footer>
+
+<script>
+
+  (() => {
+  const footer = document.querySelector("footer");
+  if (!footer) return;
+
+  const year = new Date().getFullYear();
+  footer.querySelectorAll(".FooterYear").forEach((el) => {
+    el.textContent = year;
+  });
+
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  footer.querySelectorAll("ul a").forEach((link) => {
+    if (link.getAttribute("href") === currentPage) {
+      link.setAttribute("aria-current", "page");
+    }
+  });
+})();
+</script>
+
+ <script src="content/common.js" type="text/javascript"></script>
 
 </body>
 </html>
